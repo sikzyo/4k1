@@ -1,0 +1,88 @@
+# Go - Binaries and build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+/bin/
+/dist/
+/build/
+
+# Testing, coverage and profiling
+coverage.out
+coverage.html
+coverage.xml
+*.coverprofile
+*.coverage
+*.prof
+*.pprof
+/coverage/
+
+# Go Workspace
+go.work
+go.work.sum
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.template
+!.env.sample
+
+/secrets/
+/config/local.yaml
+/config/local.yml
+/config/local.json
+
+# Credentials and private keys
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Logs and temporary files
+*.log
+/logs/
+/tmp/
+/temp/
+/.cache/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Docker and Podman
+/.podman/
+/.podman-data/
+/.container-data/
+/volumes/
+/compose.override.yml
+/compose.override.yaml
+/docker-compose.override.yml
+/docker-compose.override.yaml
+.container.env
+
+# Debugger - Delve
+__debug_bin*
+
