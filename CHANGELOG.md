@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.1] - 2026-12-01
+
 ### Added
 
 - Add `go.mod`
+- Add `justfile`
+- Add `.gitignore`
+- Add `README.md`
+- Add `install.sh`
+- Add types in `menu.go`
+- Add rendering functions for the menu
