@@ -49,9 +49,14 @@ func run() error {
 		}
 
 		switch response {
-		case "1", "2":
-			steps.FullInstall()
-			return nil
+		case "1":
+			err = steps.FullInstall()
+			if err != nil {
+				return fmt.Errorf("ocurrió un error en la instalación: %v", err)
+			}
+			status = "✦ Instalación exitosa ✦"
+		case "2":
+			status = "△ Próximamente... △"
 		case "0":
 			fmt.Println("✦ Gracias por utilizar 4k1 ✦")
 			return nil
