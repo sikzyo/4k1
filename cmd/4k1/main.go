@@ -6,6 +6,7 @@ import (
 
 	"github.com/sikzyo/4k1/internal/input"
 	"github.com/sikzyo/4k1/internal/menu"
+	"github.com/sikzyo/4k1/internal/steps"
 )
 
 var mainMenu = menu.Menu{
@@ -49,7 +50,8 @@ func run() error {
 
 		switch response {
 		case "1", "2":
-			status = "△ Próximamente... △"
+			steps.FullInstall()
+			return nil
 		case "0":
 			fmt.Println("✦ Gracias por utilizar 4k1 ✦")
 			return nil
