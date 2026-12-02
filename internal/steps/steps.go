@@ -3,5 +3,5 @@ package steps
 
 type step struct {
 	name     string
-	function func()
+	function func() error
 }
