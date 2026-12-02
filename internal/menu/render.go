@@ -1,8 +1,17 @@
 package menu
 
-import "fmt"
+import (
+	"fmt"
 
-func ShowMenu(currentMenu Menu) {
+	"github.com/sikzyo/4k1/internal/shell"
+)
+
+func ShowMenu(currentMenu Menu) error {
+	err := shell.RunCommand(true, "clear")
+	if err != nil {
+		return fmt.Errorf("no se puedo limpiar la pantalla: %v", err)
+	}
+
 	if currentMenu.Logo {
 		showLogo()
 	}
@@ -13,6 +22,7 @@ func ShowMenu(currentMenu Menu) {
 	showDivider()
 	fmt.Println("0", "-", currentMenu.Fallback)
 	showDivider()
+	return nil
 }
 
 func showLogo() {
