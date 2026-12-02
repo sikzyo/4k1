@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-02
+
+### Added
+
+- Add the `mainMenu` and implement options handling
+- Add new package `steps`
+- Add `FullInstall` function
+- Add new commands to `justfile`
+- Add `xcode` installer
+- Add `executor` for Mac
+- Add basic `executor` for Linux
+
+### Changed
+
+- Now `menu/render.go` return an error and executes `clear` command before show menu
+- Update the main menu options
+
 ## [0.0.3] - 2026-12-01
 
 ### Added
