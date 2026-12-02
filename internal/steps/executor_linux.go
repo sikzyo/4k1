@@ -2,10 +2,6 @@ package steps
 
 import "fmt"
 
-var allSteps = []step{
-	{name: "Pacman"},
-}
-
-func FullInstall() {
-	fmt.Println("Probando, esto solo deberia de funcionar en Linux")
+func FullInstall() error {
+	return fmt.Errorf("actualmente no hay implementación para Linux, estamos trabajando para ello: %v", nil)
 }
