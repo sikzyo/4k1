@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 
+	"github.com/sikzyo/4k1/internal/dir"
 	"github.com/sikzyo/4k1/internal/input"
 	"github.com/sikzyo/4k1/internal/menu"
 	"github.com/sikzyo/4k1/internal/steps"
@@ -22,7 +23,12 @@ var mainMenu = menu.Menu{
 var status string
 
 func main() {
-	err := run()
+	err := dir.Init()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	err = run()
 	if err != nil {
 		log.Fatal(err)
 	}
