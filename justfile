@@ -14,6 +14,9 @@ vet-mac:
 vet-linux:
   GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go vet ./...
 
+# Ejecutar todos los análisis
+vet-all: vet-mac vet-linux
+
 # Compilar para Mac
 build-mac: vet-mac
   GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o dist/4k1-darwin-arm64 ./cmd/4k1
