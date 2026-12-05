@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-04
+
+### Added
+
+- Add `download` function
+- Add `dir` package for manage user folder
+- Use the `Init` function from the `dir` package within the `main` function to initialize `HomeDir` and `ConfigDir`
+- Add new `vet-all` command to justfile
+- Add `steps_linux` and `steps_darwin` depending on the GOOS
+- Add `homebrew_darwin.go` to manage the Homebrew installation on Mac
+
+### Changed
+
+- Unify the `executor` function
+
 ## [0.1.0] - 2026-12-02
 
 ### Added

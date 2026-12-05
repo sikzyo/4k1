@@ -6,10 +6,6 @@ import (
 	"github.com/sikzyo/4k1/internal/shell"
 )
 
-var allSteps = []step{
-	{name: "Xcode", function: xcode},
-}
-
 func FullInstall() error {
 	for _, currentStep := range allSteps {
 		err := shell.RunCommand(true, "clear")
