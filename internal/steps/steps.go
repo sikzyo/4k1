@@ -5,3 +5,8 @@ type step struct {
 	name     string
 	function func() error
 }
+
+var (
+	userName  string
+	userEmail string
+)
