@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-05
+
+### Added
+
+- Add git installation and configuration
+- Add new `userName` and `userEmail` variables
+
 ## [0.2.0] - 2026-12-04
 
 ### Added
