@@ -10,11 +10,6 @@ import (
 	"github.com/sikzyo/4k1/internal/shell"
 )
 
-// TODO: Se debe validar si Homebrew esta instalado
-// Se debe instalar Homebrew usando las instrucciones
-// Se debe configurar Homebrew
-// Se debe de actualizar el path
-
 const homebrewURL = "https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh"
 
 func homebrew() error {
