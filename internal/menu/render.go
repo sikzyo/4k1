@@ -9,7 +9,7 @@ import (
 func ShowMenu(currentMenu Menu) error {
 	err := shell.RunCommand(true, "clear")
 	if err != nil {
-		return fmt.Errorf("no se puedo limpiar la pantalla: %v", err)
+		return fmt.Errorf("no se puedo limpiar la pantalla: %w", err)
 	}
 
 	if currentMenu.Logo {
@@ -20,8 +20,14 @@ func ShowMenu(currentMenu Menu) error {
 	showDivider()
 	showOptions(currentMenu.Options)
 	showDivider()
-	fmt.Println("0", "-", currentMenu.Fallback)
+	fmt.Println("0", "-", currentMenu.Fallback.Title)
 	showDivider()
+
+	if currentMenu.Status != "" {
+		showStatus(currentMenu.Status)
+		showDivider()
+	}
+
 	return nil
 }
 
@@ -37,8 +43,12 @@ func showDivider() {
 	fmt.Println("--------------------")
 }
 
-func showOptions(options []MenuOptions) {
+func showOptions(options []Step) {
 	for index, option := range options {
 		fmt.Println(index+1, "-", option.Title)
 	}
+}
+
+func showStatus(status string) {
+	fmt.Println(status)
 }
