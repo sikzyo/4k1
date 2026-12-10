@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-10
+
+### Added
+
+- Add individual installation
+- Add new function for handling responses
+
+### Changed
+
+- Update the `Menu` struct and how it is used
+- Update the main function to use the new menu function
+- Update the `render` function to display the state
+
+### Removed
+
+- Remove `Step` struct
+- Remove TODO comments
+
 ## [0.3.0] - 2026-12-05
 
 ### Added
