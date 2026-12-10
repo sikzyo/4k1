@@ -21,14 +21,14 @@ func FullInstall() error {
 	for _, currentStep := range allSteps {
 		err := shell.RunCommand(true, "clear")
 		if err != nil {
-			return fmt.Errorf("no se puedo limpiar la pantalla: %v", err)
+			return fmt.Errorf("no se puedo limpiar la pantalla: %w", err)
 		}
 
 		fmt.Println("✦", currentStep.Title, "✦")
 
 		err = currentStep.Function()
 		if err != nil {
-			return fmt.Errorf("ocurrió un error en %s: %v", currentStep.Title, err)
+			return fmt.Errorf("error en %s: %w", currentStep.Title, err)
 		}
 	}
 	return nil
@@ -41,13 +41,15 @@ func IndividualInstall() error {
 			return fmt.Errorf("no se puede renderizar el menu: %w", err)
 		}
 
-		finish, err := menu.SelectOption(individualInstallMenu.Options, individualInstallMenu.Fallback)
+		response, err := menu.SelectOption(individualInstallMenu.Options, individualInstallMenu.Fallback)
 		if err != nil {
 			return fmt.Errorf("error al seleccionar una opción: %w", err)
 		}
 
-		if finish {
+		if response.Exit {
 			return nil
 		}
+
+		individualInstallMenu.Status = response.Status
 	}
 }
