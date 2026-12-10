@@ -1,7 +1,9 @@
 package steps
 
-var allSteps = []step{
-	{name: "Xcode", function: xcode},
-	{name: "Homebrew", function: homebrew},
-	{name: "Git", function: git},
+import "github.com/sikzyo/4k1/internal/menu"
+
+var allSteps = []menu.Step{
+	{Title: "Xcode", Function: xcode, SuccesText: "✦ Xcode instalado ✦"},
+	{Title: "Homebrew", Function: homebrew, SuccesText: "✦ Homebrew instalado ✦"},
+	{Title: "Git", Function: git, SuccesText: "✦ Git instalado ✦"},
 }

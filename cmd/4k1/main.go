@@ -5,22 +5,23 @@ import (
 	"log"
 
 	"github.com/sikzyo/4k1/internal/dir"
-	"github.com/sikzyo/4k1/internal/input"
 	"github.com/sikzyo/4k1/internal/menu"
+	"github.com/sikzyo/4k1/internal/shell"
 	"github.com/sikzyo/4k1/internal/steps"
 )
 
 var mainMenu = menu.Menu{
 	Title: "✦ Menu Principal ✦",
 	Logo:  true,
-	Options: []menu.MenuOptions{
-		{Title: "Instalación completa"},
-		{Title: "Instalación por módulos"},
+	Options: []menu.Step{
+		{Title: "Instalación completa", Function: steps.FullInstall, SuccesText: "✦ Instalación exitosa ✦"},
+		{Title: "Instalación por módulos", Function: steps.IndividualInstall},
 	},
-	Fallback: "Salir de 4k1",
+	Fallback: menu.Step{
+		Title:    "Salir de 4k1",
+		Function: exitApp,
+	},
 }
-
-var status string
 
 func main() {
 	err := dir.Init()
@@ -41,33 +42,26 @@ func run() error {
 			return err
 		}
 
-		if status != "" {
-			fmt.Println(status)
-			status = ""
-		}
-
-		fmt.Println("✦ Selecciona una opción")
-		fmt.Print("-> ")
-
-		response, err := input.GetInput()
+		response, err := menu.SelectOption(mainMenu.Options, mainMenu.Fallback)
 		if err != nil {
-			return fmt.Errorf("no se puedo obtener el error: %v", err)
+			return fmt.Errorf("error al seleccionar una opción: %w", err)
 		}
 
-		switch response {
-		case "1":
-			err = steps.FullInstall()
-			if err != nil {
-				return fmt.Errorf("ocurrió un error en la instalación: %v", err)
-			}
-			status = "✦ Instalación exitosa ✦"
-		case "2":
-			status = "△ Próximamente... △"
-		case "0":
-			fmt.Println("✦ Gracias por utilizar 4k1 ✦")
+		if response.Exit {
 			return nil
-		default:
-			status = "△ Opción no disponible △"
 		}
+
+		mainMenu.Status = response.Status
 	}
+}
+
+func exitApp() error {
+	err := shell.RunCommand(true, "clear")
+	if err != nil {
+		return fmt.Errorf("no se puede limpiar la pantalla: %w", err)
+	}
+
+	fmt.Println("✦ Gracias por utilizar 4k1 ✦")
+
+	return nil
 }

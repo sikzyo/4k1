@@ -4,10 +4,18 @@ package menu
 type Menu struct {
 	Title    string
 	Logo     bool
-	Options  []MenuOptions
-	Fallback string
+	Options  []Step
+	Status   string
+	Fallback Step
 }
 
-type MenuOptions struct {
-	Title string
+type Step struct {
+	Title      string
+	Function   func() error
+	SuccesText string
+}
+
+type Response struct {
+	Exit   bool
+	Status string
 }
