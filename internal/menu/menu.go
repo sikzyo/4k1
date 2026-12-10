@@ -10,6 +10,12 @@ type Menu struct {
 }
 
 type Step struct {
-	Title    string
-	Function func() error
+	Title      string
+	Function   func() error
+	SuccesText string
+}
+
+type Response struct {
+	Exit   bool
+	Status string
 }
